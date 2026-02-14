@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio Terraform | Brenda E. Hernández</title>
+
+<style>
+:root{
+  --primario:#6c63ff;
+  --secundario:#00bcd4;
+  --claro:#f5f7fb;
+  --oscuro:#1f2933;
+  --gris:#6b7280;
+  --exito:#22c55e;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:var(--claro);
+  color:var(--oscuro);
+}
+
+/* NAV */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:white;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
+  z-index:100;
+}
+
+nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--oscuro);
+  margin-left:15px;
+  font-weight:600;
+}
+
+nav a:hover{color:var(--primario)}
+
+/* HERO */
+.hero{
+  padding:120px 20px 80px;
+  background:linear-gradient(135deg,var(--primario),var(--secundario));
+  color:white;
+  text-align:center;
+}
+
+.hero h1{font-size:2.6em;margin-bottom:10px}
+.hero p{opacity:.95}
+
+/* SECCIONES */
+.section{
+  max-width:1100px;
+  margin:auto;
+  padding:70px 20px;
+}
+
+.section h2{
+  color:var(--primario);
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.box{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+/* FLUJO */
+.flow span{
+  display:block;
+  background:var(--primario);
+  color:white;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+/* PRACTICA */
+.counter{
+  font-size:3em;
+  color:var(--primario);
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  margin:8px;
+}
+
+.btn-add{background:var(--exito);color:white}
+.btn-del{background:#ef4444;color:white}
+
+/* QUIZ */
+.option{
+  background:var(--claro);
+  padding:12px;
+  border-radius:8px;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+.option.correct{background:var(--exito);color:white}
+.option.wrong{background:#ef4444;color:white}
+
+/* RESULTADO */
+.result{
+  display:none;
+  text-align:center;
+  margin-top:30px;
+}
+
+.progress{
+  width:100%;
+  background:#e5e7eb;
+  border-radius:20px;
+  overflow:hidden;
+  height:20px;
+}
+
+.progress div{
+  height:100%;
+  width:0%;
+  background:var(--primario);
+  transition:1s;
+}
+
+footer{
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <strong>Terraform Lab</strong>
+    <div>
+      <a href="#intro">Inicio</a>
+      <a href="#teoria">Teoría</a>
+      <a href="#flujo">Flujo</a>
+      <a href="#practica">Práctica</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="intro">
+  <h1>Laboratorio Integral de Terraform</h1>
+  <p><strong>Estudiante:</strong> Brenda Estefania Hernández Salomón</p>
+  <p><strong>Materia:</strong> Cómputo en la Nube</p>
+</section>
+
+<section class="section" id="teoria">
+  <h2>¿Qué es Terraform?</h2>
+  <div class="grid">
+    <div class="box">
+      Terraform es una herramienta de Infraestructura como Código que permite describir y automatizar recursos mediante archivos declarativos.
+    </div>
+    <div class="box">
+      Su enfoque declarativo permite definir el estado final deseado sin preocuparse por los pasos internos.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flujo">
+  <h2>Flujo de Trabajo</h2>
+  <div class="box flow">
+    <span>Write → Definir infraestructura</span>
+    <span>Plan → Revisar cambios</span>
+    <span>Apply → Ejecutar recursos</span>
+  </div>
+</section>
+
+<section class="section" id="practica">
+  <h2>Simulación Práctica</h2>
+  <div class="box" style="text-align:center">
+    <div class="counter" id="count">0</div>
+    <button class="btn-add" onclick="add()">terraform apply</button>
+    <button class="btn-del" onclick="remove()">terraform destroy</button>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <h2>Evaluación Rápida</h2>
+  <div class="box">
+    <p><strong>1. ¿Qué comando muestra el plan?</strong></p>
+    <div class="option" onclick="check(this,true)">terraform plan</div>
+    <div class="option" onclick="check(this,false)">terraform apply</div>
+
+    <p><strong>2. Terraform describe:</strong></p>
+    <div class="option" onclick="check(this,true)">Estado deseado</div>
+    <div class="option" onclick="check(this,false)">Pasos manuales</div>
+
+    <button onclick="showResult()">Ver Resultado</button>
+
+    <div class="result" id="result">
+      <p id="score"></p>
+      <div class="progress"><div id="bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Laboratorio Académico · Terraform · 2026
+</footer>
+
+<script>
+let resources=0,correct=0,answered=0;
+
+function add(){resources++;document.getElementById("count").innerText=resources;}
+function remove(){resources=0;document.getElementById("count").innerText=0;}
+
+function check(el,ok){
+  if(el.classList.contains("correct")||el.classList.contains("wrong"))return;
+  answered++;
+  if(ok){correct++;el.classList.add("correct")}
+  else el.classList.add("wrong");
+}
+
+function showResult(){
+  let score=(correct*25)+(resources>0?50:0);
+  document.getElementById("result").style.display="block";
+  document.getElementById("score").innerText="Puntaje: "+score+"/100";
+  document.getElementById("bar").style.width=score+"%";
+}
+</script>
+
+</body>
+</html>
